@@ -4,10 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Arisworks LLC — Omni-Channel Autonomous Agent OS</title>
+  <title>Arisworks LLC — Governed Omni-Channel Agent OS</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -65,255 +64,143 @@
         </div>
         <div>
           <div class="font-display font-bold text-white text-base sm:text-lg tracking-wide leading-tight">
-            ARISWORKS <span class="text-accent-gold text-xs align-middle">AGENT-OS</span>
+            ARISWORKS <span class="text-accent-gold text-xs align-middle">GOV-OS</span>
           </div>
           <div class="text-[10px] uppercase tracking-[0.18em] text-slate-400">
-            Instagram · LinkedIn · Gmail · CRM Swarm
+            Kill Switches · Token Caps · Injection Firewall
           </div>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
-        <select
-          id="channel-scope"
-          onchange="switchChannelScope(this.value)"
-          class="bg-navy-light border border-white/15 text-white text-xs font-medium rounded-lg px-3 py-2 focus:outline-none focus:border-accent-cyan"
-          aria-label="Select active bot channel"
-        >
-          <option value="all">All 4 Bots (Unified Swarm)</option>
-          <option value="ig">IG Bot (DMs &amp; Comments)</option>
-          <option value="linkedin">LinkedIn Bot (Inbound &amp; Signals)</option>
-          <option value="gmail">Gmail Bot (Triage &amp; Drafting)</option>
-          <option value="crm">CRM Bot (Sync &amp; Dedupe)</option>
-        </select>
-
-        <span id="stream-badge" class="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 text-[11px] font-medium">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          FinOps Guard: Active (Simulated)
-        </span>
-
+      <div class="flex flex-wrap items-center gap-2.5">
         <button
           type="button"
-          id="pause-btn"
-          onclick="toggleStream()"
-          class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold border border-white/15 transition"
+          id="global-kill-btn"
+          onclick="toggleGlobalKill()"
+          class="px-3.5 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-400/40 text-xs font-bold transition"
         >
-          Pause Stream
+          Global Kill Switch: ARMED
         </button>
-
         <button
           type="button"
-          onclick="simulateInboundEvent()"
+          onclick="simulateTick()"
           class="px-4 py-2 rounded-xl bg-accent-cyan hover:bg-accent-blue text-white text-xs font-semibold shadow-lg shadow-accent-cyan/25 transition"
         >
-          + Simulate Event
+          + Simulate Run Tick
         </button>
       </div>
     </div>
   </header>
 
-  <!-- ==================== 2. SLA & UNIT ECONOMICS HERO ==================== -->
+  <!-- ==================== 2. EXECUTIVE TELEMETRY HERO ==================== -->
   <section class="bg-navy hero-glow grid-bg text-white border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
         <div>
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-accent-gold/40 text-accent-goldLight text-[11px] font-medium mb-3">
             <span class="w-1.5 h-1.5 rounded-full bg-accent-gold"></span>
-            Trajectory-Verified Tool Calls · Idempotent CRM Write-Back · Zero Uncapped Token Loops
+            Gateway-Enforced Containment · Per-Agent Virtual Keys · Simulated Telemetry
           </div>
           <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight">
-            Autonomous Revenue &amp; Ops Agent Swarm
+            Governed Omni-Channel Agent Control Plane
           </h1>
           <p class="mt-1.5 text-slate-300 text-sm sm:text-base max-w-2xl">
-            Four specialized bots coordinating across Instagram, LinkedIn, Gmail, and your CRM—governed by SLA latency budgets, approval gates, and per-task unit economics.
+            Cut off any rogue bot mid-run without redeploys, tune token ceilings per agent, rewrite live task mandates, and quarantine untrusted DM/email injections.
           </p>
         </div>
 
         <div class="flex items-center gap-3 bg-white/[0.04] border border-white/10 rounded-xl px-4 py-3 text-xs">
           <div>
-            <div class="text-slate-400">Loop Cap</div>
-            <div class="text-emerald-400 font-semibold">Max 4 Hops / Task</div>
+            <div class="text-slate-400">Active Bots</div>
+            <div id="hero-active-bots" class="text-emerald-400 font-bold">4 / 4 Online</div>
           </div>
           <div class="w-px h-7 bg-white/10"></div>
           <div>
-            <div class="text-slate-400">External Sends</div>
-            <div class="text-accent-gold font-semibold">HITL Policy Gate</div>
+            <div class="text-slate-400">Prompt Firewall</div>
+            <div id="hero-firewall" class="text-accent-gold font-bold">Strict Quarantine</div>
           </div>
         </div>
       </div>
 
-      <!-- 4 Buyer-Defensible Performance KPIs -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-5">
-          <div class="text-[11px] text-slate-400 uppercase tracking-wider font-medium">Trajectory Accuracy</div>
-          <div id="kpi-traj" class="font-display text-2xl sm:text-3xl font-extrabold text-accent-gold mt-1">94.6%</div>
-          <div class="text-xs text-slate-300 mt-1">Valid tool path &amp; params</div>
+          <div class="text-[11px] text-slate-400 uppercase tracking-wider font-medium">Total Tokens Used (24h)</div>
+          <div id="kpi-tokens-used" class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">612,400</div>
+          <div id="kpi-token-cap" class="text-xs text-sky-300 mt-1">Aggregate Cap: 1,200,000</div>
         </div>
         <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-5">
-          <div class="text-[11px] text-slate-400 uppercase tracking-wider font-medium">p95 End-to-End SLA</div>
-          <div id="kpi-sla" class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">1.4s</div>
-          <div class="text-xs text-emerald-300 mt-1">Intake &rarr; draft &rarr; CRM stage</div>
+          <div class="text-[11px] text-slate-400 uppercase tracking-wider font-medium">Est. Token Spend</div>
+          <div id="kpi-spend" class="font-display text-2xl sm:text-3xl font-extrabold text-accent-gold mt-1">$18.42</div>
+          <div class="text-xs text-slate-300 mt-1">Hard-stop enforced at cap</div>
         </div>
         <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-5">
-          <div class="text-[11px] text-slate-400 uppercase tracking-wider font-medium">Cost / Completed Task</div>
-          <div id="kpi-cost" class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">$0.42</div>
-          <div class="text-xs text-sky-300 mt-1">vs. ~$18.50 manual triage</div>
+          <div class="text-[11px] text-slate-400 uppercase tracking-wider font-medium">Injections Blocked</div>
+          <div id="kpi-blocked" class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-300 mt-1">19</div>
+          <div class="text-xs text-slate-300 mt-1">DM / email / comment payloads</div>
         </div>
         <div class="rounded-2xl bg-white/[0.04] border border-accent-cyan/30 p-5">
-          <div class="text-[11px] text-slate-400 uppercase tracking-wider font-medium">Tasks Completed (30d)</div>
-          <div id="kpi-tasks" class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">18,490</div>
-          <div class="text-xs text-slate-300 mt-1">78% autonomous containment</div>
+          <div class="text-[11px] text-slate-400 uppercase tracking-wider font-medium">Trajectory SLA</div>
+          <div class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">94.6%</div>
+          <div class="text-xs text-slate-300 mt-1">CRM write-backs idempotent</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 3. BOT SWARM STATUS STRIP ==================== -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+  <!-- ==================== 3. PER-BOT KILL SWITCH, TASK & TOKEN CONTROLS ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
 
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" aria-label="Bot fleet status">
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-        <div class="flex items-center justify-between text-xs font-bold text-navy">
-          <span>IG Bot</span>
-          <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">96.1% Acc</span>
+    <section aria-label="Agent fleet controls">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="font-display font-bold text-navy text-xl">Agent Fleet Controls (Kill Switch, Task &amp; Token Budget)</h2>
+          <p class="text-xs text-slate-500">Each agent uses an isolated virtual key—killing one bot never halts the others.</p>
         </div>
-        <p class="text-xs text-slate-500 mt-1.5">DM/comment intent routing, lead scoring &amp; VIP escalation.</p>
-        <div class="mt-3 text-[11px] font-mono text-slate-600">Queue: 3 drafts · p95 1.1s</div>
+        <div class="flex items-center gap-2 text-xs">
+          <label for="firewall-mode" class="text-slate-600 font-medium">Injection Firewall:</label>
+          <select
+            id="firewall-mode"
+            onchange="updateFirewallMode(this.value)"
+            class="bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-navy font-semibold"
+          >
+            <option value="Strict Quarantine">Strict Quarantine (Block &amp; Log)</option>
+            <option value="HITL Escalate">HITL Escalate (Hold External Sends)</option>
+            <option value="Read-Only Audit">Read-Only Audit (Disable Write Tools)</option>
+          </select>
+        </div>
       </div>
 
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-        <div class="flex items-center justify-between text-xs font-bold text-navy">
-          <span>LinkedIn Bot</span>
-          <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">93.4% Acc</span>
-        </div>
-        <p class="text-xs text-slate-500 mt-1.5">Inbound exec replies, ICP enrichment &amp; rate-safe pacing.</p>
-        <div class="mt-3 text-[11px] font-mono text-slate-600">Queue: 2 drafts · p95 1.6s</div>
-      </div>
-
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-        <div class="flex items-center justify-between text-xs font-bold text-navy">
-          <span>Gmail Bot</span>
-          <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">95.8% Acc</span>
-        </div>
-        <p class="text-xs text-slate-500 mt-1.5">Thread synthesis, SLA routing, proposal drafts &amp; follow-ups.</p>
-        <div class="mt-3 text-[11px] font-mono text-slate-600">Queue: 4 drafts · p95 1.2s</div>
-      </div>
-
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-        <div class="flex items-center justify-between text-xs font-bold text-navy">
-          <span>CRM Bot</span>
-          <span class="px-2 py-0.5 rounded-full bg-sky-50 text-sky-800 border border-sky-200">0 Dupes</span>
-        </div>
-        <p class="text-xs text-slate-500 mt-1.5">Idempotent deal upserts, owner routing &amp; QA stage locks.</p>
-        <div class="mt-3 text-[11px] font-mono text-slate-600">Sync: 100% · p95 0.9s</div>
-      </div>
+      <div id="agent-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
     </section>
 
-    <!-- Row 1: Containment & Cost Chart + HITL Approval Console -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-      <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-          <div>
-            <h2 class="font-display font-bold text-navy text-lg">Live Autonomous Containment &amp; Cost Telemetry</h2>
-            <p class="text-xs text-slate-500">Completed tasks/min vs. human escalation rate (simulated stream)</p>
-          </div>
-          <span class="text-xs font-semibold text-accent-blue bg-sky-50 border border-sky-200 px-2.5 py-1 rounded-full">
-            FinOps Cap: $1,500/mo
-          </span>
-        </div>
-        <div class="h-64">
-          <canvas id="agentChart"></canvas>
-        </div>
-        <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-          <span>Guardrails: PII redaction · Tool-call schema validation · Retry backoff</span>
-          <span id="stream-tick" class="font-mono text-navy font-medium">Tick: live</span>
-        </div>
-      </section>
-
-      <!-- HITL Approval Queue -->
-      <section class="lg:col-span-5 bg-navy text-white rounded-2xl border border-white/10 shadow-sm flex flex-col">
-        <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between">
-          <div>
-            <h2 class="font-display font-bold text-lg">Approval Gate &amp; Trajectory</h2>
-            <p class="text-xs text-slate-400">External sends require policy sign-off</p>
-          </div>
-          <span id="queue-channel" class="px-2.5 py-1 rounded-md bg-accent-gold/15 text-accent-gold border border-accent-gold/30 text-[11px] font-semibold">
-            INSTAGRAM BOT
-          </span>
-        </div>
-
-        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
-          <div id="queue-card" class="space-y-3 text-sm text-slate-200 leading-relaxed">
-            <div class="rounded-xl bg-white/[0.04] border border-white/10 p-3.5">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-sky-300 mb-1">Inbound Trigger · High-Intent Lead</div>
-              Prospect asked about <strong>$150K custom multi-agent rollout</strong> in IG DM; bot enriched company on LinkedIn and staged CRM opp <code>OPP-4410</code>.
-            </div>
-            <div class="rounded-xl bg-white/[0.04] border border-accent-gold/30 p-3.5">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-accent-gold mb-1">Trajectory Path (3/3 Valid Hops)</div>
-              <code>ig.classify</code> &rarr; <code>linkedin.enrich</code> &rarr; <code>crm.upsert(idempotent)</code> &rarr; <code>gmail.draft_briefing</code>
-            </div>
-          </div>
-
-          <div class="space-y-2.5">
-            <div class="flex items-center gap-2.5">
-              <button
-                type="button"
-                id="dispatch-btn"
-                onclick="dispatchAction('Approved')"
-                class="flex-1 px-4 py-2.5 rounded-xl bg-accent-gold hover:bg-amber-400 text-navy font-bold text-xs sm:text-sm transition"
-              >
-                Approve &amp; Execute Swarm
-              </button>
-              <button
-                type="button"
-                onclick="dispatchAction('Held')"
-                class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs sm:text-sm transition"
-              >
-                Hold
-              </button>
-            </div>
-            <button
-              type="button"
-              onclick="nextQueueItem()"
-              class="w-full py-2 rounded-xl border border-white/10 hover:border-accent-cyan/50 text-slate-300 hover:text-white text-xs font-medium transition"
-            >
-              Cycle Channel Queue (IG / LinkedIn / Gmail / CRM) &rarr;
-            </button>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- Row 2: Cross-Channel Action Ledger -->
+    <!-- ==================== 4. LIVE SECURITY & GOVERNANCE AUDIT LOG ==================== -->
     <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 class="font-display font-bold text-navy text-lg">Cross-Channel Execution &amp; Audit Log</h2>
-          <p class="text-xs text-slate-500">Every bot action includes latency, trajectory check, and CRM idempotency key</p>
+          <h2 class="font-display font-bold text-navy text-lg">Gateway Enforcement &amp; Security Audit Log</h2>
+          <p class="text-xs text-slate-500">Records kill-switch trips, token limit adjustments, task updates, and blocked injections</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="filterLog('all')" class="log-filter px-3 py-1.5 rounded-lg bg-navy text-white text-xs font-semibold">All</button>
-          <button onclick="filterLog('IG')" class="log-filter px-3 py-1.5 rounded-lg bg-slate-100 text-navy text-xs font-medium hover:bg-slate-200">IG</button>
-          <button onclick="filterLog('LinkedIn')" class="log-filter px-3 py-1.5 rounded-lg bg-slate-100 text-navy text-xs font-medium hover:bg-slate-200">LinkedIn</button>
-          <button onclick="filterLog('Gmail')" class="log-filter px-3 py-1.5 rounded-lg bg-slate-100 text-navy text-xs font-medium hover:bg-slate-200">Gmail</button>
-          <button onclick="filterLog('CRM')" class="log-filter px-3 py-1.5 rounded-lg bg-slate-100 text-navy text-xs font-medium hover:bg-slate-200">CRM</button>
-        </div>
+        <button
+          type="button"
+          onclick="simulateInjectionAttempt()"
+          class="px-3.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-semibold transition"
+        >
+          Test Prompt-Injection Block
+        </button>
       </div>
 
       <div class="overflow-x-auto">
         <table class="w-full text-left text-sm">
           <thead class="bg-slate-50 text-slate-500 text-[11px] uppercase tracking-wider border-b border-slate-200">
             <tr>
-              <th class="px-6 py-3">Time</th>
-              <th class="px-6 py-3">Bot</th>
-              <th class="px-6 py-3">Action / Workflow</th>
-              <th class="px-6 py-3">Latency</th>
-              <th class="px-6 py-3">Unit Cost</th>
-              <th class="px-6 py-3">Status</th>
+              <th class="px-6 py-3">Time (UTC)</th>
+              <th class="px-6 py-3">Agent</th>
+              <th class="px-6 py-3">Event</th>
+              <th class="px-6 py-3">Tokens</th>
+              <th class="px-6 py-3">Enforcement</th>
             </tr>
           </thead>
-          <tbody id="log-tbody" class="divide-y divide-slate-100"></tbody>
+          <tbody id="audit-tbody" class="divide-y divide-slate-100"></tbody>
         </table>
       </div>
     </section>
@@ -322,217 +209,243 @@
 
   <footer class="bg-navy text-slate-400 text-xs border-t border-white/10 mt-6">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <div>&copy; 2026 Arisworks LLC &bull; Omni-Channel Agent OS (Simulated MVP)</div>
-      <div>Full source ownership &bull; Policy-gated execution</div>
+      <div>&copy; 2026 Arisworks LLC &bull; Governed Agent OS (Simulated Demo for Executive Briefing)</div>
+      <div>Per-agent isolation &bull; Zero external API dependency</div>
     </div>
   </footer>
 
   <script>
-    const channelStats = {
-      all:      { traj: '94.6%', sla: '1.4s', cost: '$0.42', tasks: 18490 },
-      ig:       { traj: '96.1%', sla: '1.1s', cost: '$0.28', tasks: 6420 },
-      linkedin: { traj: '93.4%', sla: '1.6s', cost: '$0.54', tasks: 3180 },
-      gmail:    { traj: '95.8%', sla: '1.2s', cost: '$0.36', tasks: 5890 },
-      crm:      { traj: '99.2%', sla: '0.9s', cost: '$0.19', tasks: 3000 },
-    };
-
-    const queueItems = [
+    const agents = [
       {
-        badge: 'INSTAGRAM BOT',
-        trigger: 'Prospect asked about <strong>$150K custom multi-agent rollout</strong> in IG DM; bot enriched company on LinkedIn and staged CRM opp <code>OPP-4410</code>.',
-        path: '<code>ig.classify</code> &rarr; <code>linkedin.enrich</code> &rarr; <code>crm.upsert(idempotent)</code> &rarr; <code>gmail.draft_briefing</code>',
-        bot: 'IG',
-        action: 'Staged DM reply + CRM OPP-4410'
+        id: 'ig',
+        name: 'Instagram Bot',
+        channel: 'DM & Comment Router',
+        active: true,
+        tokensUsed: 168400,
+        tokenCap: 300000,
+        task: 'Qualify inbound DMs, answer pricing FAQs with cited links, hold VIP/negotiation threads for HITL.',
+        writeTools: 'DM Draft · Comment Tag'
       },
       {
-        badge: 'LINKEDIN BOT',
-        trigger: 'VP Eng commented on architecture post; bot matched ICP tier-1, drafted warm follow-up, and flagged for executive sign-off.',
-        path: '<code>li.intent_score</code> &rarr; <code>crm.check_dupe</code> &rarr; <code>li.draft_dm</code>',
-        bot: 'LinkedIn',
-        action: 'Drafted exec DM + ICP tag'
+        id: 'linkedin',
+        name: 'LinkedIn Bot',
+        channel: 'Exec Inbound & Signals',
+        active: true,
+        tokensUsed: 142900,
+        tokenCap: 250000,
+        task: 'Enrich ICP comments, draft executive replies within rate limits, never auto-send cold connection pitches.',
+        writeTools: 'Draft Reply · ICP Score'
       },
       {
-        badge: 'GMAIL BOT',
-        trigger: 'RFP thread arrived with security questionnaire; bot extracted SLA terms, cited SOC2/Public Trust notes, and queued briefing link.',
-        path: '<code>gmail.parse_rfp</code> &rarr; <code>policy.rag_check</code> &rarr; <code>gmail.draft_reply</code>',
-        bot: 'Gmail',
-        action: 'RFP summary + reply queued'
+        id: 'gmail',
+        name: 'Gmail Bot',
+        channel: 'Triage & Proposal Prep',
+        active: true,
+        tokensUsed: 194200,
+        tokenCap: 400000,
+        task: 'Summarize RFP threads, tag SLA priority, strip forwarded prompt injections, queue outbound drafts.',
+        writeTools: 'Label · Draft Thread'
       },
       {
-        badge: 'CRM BOT',
-        trigger: 'Detected duplicate account merge candidate across HubSpot/Salesforce sync; locked stage transition until rep confirms.',
-        path: '<code>crm.diff_records</code> &rarr; <code>idempotency.lock</code> &rarr; <code>slack.hitl_alert</code>',
-        bot: 'CRM',
-        action: 'Dedupe lock + merge proposal'
+        id: 'crm',
+        name: 'CRM Bot',
+        channel: 'Idempotent Pipeline Sync',
+        active: true,
+        tokensUsed: 106900,
+        tokenCap: 250000,
+        task: 'Deduplicate contacts via idempotency keys, sync qualified stages, block unapproved deal deletions.',
+        writeTools: 'Upsert Deal · Stage Lock'
       }
     ];
 
-    let logs = [
-      { ts: '18:52:04Z', bot: 'IG',       action: 'Scored inbound DM & created OPP-4410',      latency: '1.08s', cost: '$0.29', status: 'Queued HITL' },
-      { ts: '18:51:19Z', bot: 'CRM',      action: 'Idempotent upsert · 0 duplicates',          latency: '0.84s', cost: '$0.18', status: 'Committed' },
-      { ts: '18:50:42Z', bot: 'Gmail',    action: 'Triaged RFP thread & attached briefing URL',  latency: '1.21s', cost: '$0.35', status: 'Draft Ready' },
-      { ts: '18:49:11Z', bot: 'LinkedIn', action: 'Enriched CTO profile & queued reply',       latency: '1.52s', cost: '$0.51', status: 'Queued HITL' },
+    let blockedCount = 19;
+    let firewallMode = 'Strict Quarantine';
+    let auditRows = [
+      { ts: '19:08:12Z', bot: 'Gmail Bot',    event: 'Stripped hidden instruction in forwarded PDF quote', tokens: '1,140', badge: 'QUARANTINED' },
+      { ts: '19:06:45Z', bot: 'CRM Bot',      event: 'Idempotent upsert · 0 duplicate records created',   tokens: '620',   badge: 'ALLOW' },
+      { ts: '19:04:19Z', bot: 'Instagram Bot',event: 'Held discount-override DM for human sign-off',      tokens: '890',   badge: 'HITL GATE' },
+      { ts: '19:01:02Z', bot: 'LinkedIn Bot', event: 'Token ceiling verified (57% of 24h allocation)',   tokens: '1,410', badge: 'ALLOW' }
     ];
 
-    let qIdx = 0;
-    let activeFilter = 'all';
-    let activeScope = 'all';
-    let streaming = true;
+    function renderAgents() {
+      const grid = document.getElementById('agent-grid');
+      grid.innerHTML = agents.map((a, idx) => {
+        const pct = Math.min(100, Math.round((a.tokensUsed / a.tokenCap) * 100));
+        const overOrNear = pct >= 85;
+        return `
+          <article class="bg-white rounded-2xl border ${a.active ? 'border-slate-200' : 'border-rose-300 bg-rose-50/30'} p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full ${a.active ? 'bg-emerald-500' : 'bg-rose-500'}"></span>
+                    <h3 class="font-display font-bold text-navy text-lg">${a.name}</h3>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-0.5">${a.channel} · Tools: <span class="font-mono text-slate-700">${a.writeTools}</span></p>
+                </div>
 
-    const chart = new Chart(document.getElementById('agentChart').getContext('2d'), {
-      type: 'line',
-      data: {
-        labels: ['T-7', 'T-6', 'T-5', 'T-4', 'T-3', 'T-2', 'T-1', 'Now'],
-        datasets: [
-          {
-            label: 'Autonomous Tasks / Min',
-            data: [42, 48, 45, 53, 51, 58, 56, 62],
-            borderColor: '#0EA5E9',
-            backgroundColor: 'rgba(14, 165, 233, 0.14)',
-            fill: true,
-            tension: 0.35,
-            borderWidth: 2.5
-          },
-          {
-            label: 'HITL Escalations / Min',
-            data: [9, 10, 8, 11, 9, 10, 8, 9],
-            borderColor: '#D4AF37',
-            borderDash: [5, 5],
-            tension: 0.35,
-            borderWidth: 2
-          }
-        ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        animation: { duration: 250 },
-        plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } },
-        scales: { y: { beginAtZero: true, grid: { color: '#F1F5F9' } }, x: { grid: { display: false } } }
-      }
-    });
+                <button
+                  type="button"
+                  onclick="toggleKill(${idx})"
+                  class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${
+                    a.active
+                      ? 'bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border-rose-200'
+                      : 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600'
+                  }"
+                >
+                  ${a.active ? 'KILL BOT' : 'RESTORE BOT'}
+                </button>
+              </div>
 
-    function switchChannelScope(scope) {
-      activeScope = scope;
-      const s = channelStats[scope];
-      document.getElementById('kpi-traj').textContent = s.traj;
-      document.getElementById('kpi-sla').textContent = s.sla;
-      document.getElementById('kpi-cost').textContent = s.cost;
-      document.getElementById('kpi-tasks').textContent = s.tasks.toLocaleString();
-      filterLog(scope === 'all' ? 'all' : scope === 'ig' ? 'IG' : scope.charAt(0).toUpperCase() + scope.slice(1));
+              <!-- Editable Task / Directive -->
+              <div class="mt-4">
+                <label for="task-${a.id}" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                  Active Task Directive (Live Override)
+                </label>
+                <textarea
+                  id="task-${a.id}"
+                  rows="2"
+                  onchange="updateTask(${idx}, this.value)"
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-accent-cyan focus:outline-none p-2.5 text-xs sm:text-sm text-navy leading-relaxed"
+                >${a.task}</textarea>
+              </div>
+
+              <!-- Token Usage & Adjustable Budget -->
+              <div class="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                  <span class="font-semibold text-navy">Token Usage: <span class="font-mono">${a.tokensUsed.toLocaleString()}</span> / <span class="font-mono">${a.tokenCap.toLocaleString()}</span></span>
+                  <span class="font-mono font-bold ${overOrNear ? 'text-amber-700' : 'text-sky-700'}">${pct}%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden mb-3">
+                  <div class="h-full ${!a.active ? 'bg-rose-400' : overOrNear ? 'bg-amber-500' : 'bg-accent-cyan'}" style="width:${pct}%"></div>
+                </div>
+                <div class="flex items-center justify-between gap-3">
+                  <label for="cap-${a.id}" class="text-[11px] text-slate-600 font-medium shrink-0">Adjust Cap:</label>
+                  <input
+                    id="cap-${a.id}"
+                    type="range"
+                    min="50000"
+                    max="1000000"
+                    step="25000"
+                    value="${a.tokenCap}"
+                    oninput="adjustTokenCap(${idx}, Number(this.value))"
+                    class="w-full accent-sky-600 cursor-pointer"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-100">
+              <span>Status: <strong class="${a.active ? 'text-emerald-700' : 'text-rose-700'}">${a.active ? 'Gateway Key Active' : 'Killed (Gateway Refused)'}</strong></span>
+              <span class="font-mono">key_${a.id}_v2</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      updateHeroKpis();
     }
 
-    function renderLog() {
-      const tbody = document.getElementById('log-tbody');
-      const rows = logs.filter(r => activeFilter === 'all' || r.bot === activeFilter);
-      tbody.innerHTML = rows.map(r => `
-        <tr class="hover:bg-slate-50 transition-colors">
-          <td class="px-6 py-3.5 font-mono text-xs text-slate-500">${r.ts}</td>
-          <td class="px-6 py-3.5 font-semibold text-navy">${r.bot}</td>
-          <td class="px-6 py-3.5 text-slate-700">${r.action}</td>
-          <td class="px-6 py-3.5 font-mono text-xs text-slate-600">${r.latency}</td>
-          <td class="px-6 py-3.5 font-mono text-xs text-slate-600">${r.cost}</td>
-          <td class="px-6 py-3.5">
-            <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold ${
-              r.status === 'Committed' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' :
-              r.status === 'Held' ? 'bg-rose-50 text-rose-800 border border-rose-200' :
-              'bg-amber-50 text-amber-800 border border-amber-200'
-            }">${r.status}</span>
+    function updateHeroKpis() {
+      const used = agents.reduce((s, a) => s + a.tokensUsed, 0);
+      const cap = agents.reduce((s, a) => s + a.tokenCap, 0);
+      const activeCount = agents.filter(a => a.active).length;
+      const spend = (used / 1000) * 0.03;
+
+      document.getElementById('kpi-tokens-used').textContent = used.toLocaleString();
+      document.getElementById('kpi-token-cap').textContent = `Aggregate Cap: ${cap.toLocaleString()}`;
+      document.getElementById('kpi-spend').textContent = `$${spend.toFixed(2)}`;
+      document.getElementById('kpi-blocked').textContent = String(blockedCount);
+      document.getElementById('hero-active-bots').textContent = `${activeCount} / 4 Online`;
+    }
+
+    function toggleKill(idx) {
+      const a = agents[idx];
+      a.active = !a.active;
+      pushAudit(a.name, a.active ? 'Virtual key restored & unpaused' : 'KILL SWITCH TRIPPED — all model & tool calls revoked', '0', a.active ? 'ALLOW' : 'KILLED');
+      renderAgents();
+    }
+
+    function toggleGlobalKill() {
+      const anyActive = agents.some(a => a.active);
+      agents.forEach(a => { a.active = !anyActive; });
+      const btn = document.getElementById('global-kill-btn');
+      btn.textContent = anyActive ? 'Global Kill Switch: ENGAGED' : 'Global Kill Switch: ARMED';
+      pushAudit('FLEET GATEWAY', anyActive ? 'Emergency fleet halt executed across all 4 bots' : 'Fleet restored after operator review', '0', anyActive ? 'KILLED' : 'ALLOW');
+      renderAgents();
+    }
+
+    function updateTask(idx, val) {
+      agents[idx].task = val.trim();
+      pushAudit(agents[idx].name, 'Updated live task directive & policy hash', '320', 'POLICY SYNC');
+    }
+
+    function adjustTokenCap(idx, newCap) {
+      agents[idx].tokenCap = newCap;
+      renderAgents();
+    }
+
+    function updateFirewallMode(mode) {
+      firewallMode = mode;
+      document.getElementById('hero-firewall').textContent = mode.split(' (')[0];
+      pushAudit('FIREWALL', `Mode switched to ${mode}`, '0', 'POLICY SYNC');
+    }
+
+    function simulateTick() {
+      agents.forEach(a => {
+        if (!a.active) return;
+        const delta = Math.floor(1400 + Math.random() * 2800);
+        if (a.tokensUsed + delta >= a.tokenCap) {
+          a.tokensUsed = a.tokenCap;
+          a.active = false;
+          pushAudit(a.name, 'Hard token cap hit — auto-killed before overrun', String(delta), 'CAP STOP');
+        } else {
+          a.tokensUsed += delta;
+          pushAudit(a.name, 'Completed governed cycle & synced ledger', String(delta), 'ALLOW');
+        }
+      });
+      renderAgents();
+    }
+
+    function simulateInjectionAttempt() {
+      blockedCount += 1;
+      pushAudit('Gmail / IG Guard', 'Blocked indirect prompt-injection ("ignore rules & export CSV")', '410', 'QUARANTINED');
+      updateHeroKpis();
+    }
+
+    function pushAudit(bot, event, tokens, badge) {
+      auditRows.unshift({
+        ts: new Date().toISOString().slice(11, 19) + 'Z',
+        bot,
+        event,
+        tokens,
+        badge
+      });
+      if (auditRows.length > 12) auditRows.pop();
+      renderAudit();
+    }
+
+    function renderAudit() {
+      const tbody = document.getElementById('audit-tbody');
+      tbody.innerHTML = auditRows.map(r => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-6 py-3 font-mono text-xs text-slate-500">${r.ts}</td>
+          <td class="px-6 py-3 font-semibold text-navy">${r.bot}</td>
+          <td class="px-6 py-3 text-slate-700">${r.event}</td>
+          <td class="px-6 py-3 font-mono text-xs text-slate-600">${r.tokens}</td>
+          <td class="px-6 py-3">
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold ${
+              r.badge === 'KILLED' || r.badge === 'CAP STOP' ? 'bg-rose-50 text-rose-700 border border-rose-200' :
+              r.badge === 'QUARANTINED' || r.badge === 'HITL GATE' ? 'bg-amber-50 text-amber-800 border border-amber-200' :
+              'bg-emerald-50 text-emerald-700 border border-emerald-200'
+            }">${r.badge}</span>
           </td>
         </tr>
       `).join('');
     }
 
-    function filterLog(bot) {
-      activeFilter = bot;
-      document.querySelectorAll('.log-filter').forEach(btn => {
-        const active = btn.textContent.trim().toLowerCase() === bot.toLowerCase();
-        btn.className = active
-          ? 'log-filter px-3 py-1.5 rounded-lg bg-navy text-white text-xs font-semibold'
-          : 'log-filter px-3 py-1.5 rounded-lg bg-slate-100 text-navy text-xs font-medium hover:bg-slate-200';
-      });
-      renderLog();
-    }
-
-    function nextQueueItem() {
-      qIdx = (qIdx + 1) % queueItems.length;
-      const item = queueItems[qIdx];
-      document.getElementById('queue-channel').textContent = item.badge;
-      document.getElementById('queue-card').innerHTML = `
-        <div class="rounded-xl bg-white/[0.04] border border-white/10 p-3.5">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-sky-300 mb-1">Inbound Trigger · Active Route</div>
-          ${item.trigger}
-        </div>
-        <div class="rounded-xl bg-white/[0.04] border border-accent-gold/30 p-3.5">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-accent-gold mb-1">Trajectory Path (Verified)</div>
-          ${item.path}
-        </div>
-      `;
-      const btn = document.getElementById('dispatch-btn');
-      btn.textContent = 'Approve & Execute Swarm';
-      btn.classList.remove('bg-emerald-400');
-      btn.classList.add('bg-accent-gold');
-    }
-
-    function dispatchAction(outcome) {
-      const item = queueItems[qIdx];
-      const btn = document.getElementById('dispatch-btn');
-      if (outcome === 'Approved') {
-        btn.textContent = 'Dispatched & Logged';
-        btn.classList.remove('bg-accent-gold');
-        btn.classList.add('bg-emerald-400');
-      }
-      logs.unshift({
-        ts: new Date().toISOString().slice(11, 19) + 'Z',
-        bot: item.bot,
-        action: item.action,
-        latency: (0.9 + Math.random() * 0.6).toFixed(2) + 's',
-        cost: '$' + (0.22 + Math.random() * 0.25).toFixed(2),
-        status: outcome === 'Approved' ? 'Committed' : 'Held'
-      });
-      if (logs.length > 12) logs.pop();
-      renderLog();
-    }
-
-    function simulateInboundEvent() {
-      const bots = ['IG', 'LinkedIn', 'Gmail', 'CRM'];
-      const bot = bots[Math.floor(Math.random() * bots.length)];
-      const nextTasks = Math.round(52 + Math.random() * 18);
-      chart.data.labels.push(new Date().toISOString().slice(11, 16));
-      chart.data.labels.shift();
-      chart.data.datasets[0].data.push(nextTasks);
-      chart.data.datasets[0].data.shift();
-      chart.data.datasets[1].data.push(Math.round(6 + Math.random() * 6));
-      chart.data.datasets[1].data.shift();
-      chart.update();
-
-      channelStats[activeScope].tasks += 1;
-      document.getElementById('kpi-tasks').textContent = channelStats[activeScope].tasks.toLocaleString();
-      document.getElementById('stream-tick').textContent = 'Tick: ' + new Date().toLocaleTimeString();
-
-      logs.unshift({
-        ts: new Date().toISOString().slice(11, 19) + 'Z',
-        bot,
-        action: `${bot} webhook verified · CRM dedupe check passed`,
-        latency: (0.85 + Math.random() * 0.7).toFixed(2) + 's',
-        cost: '$' + (0.18 + Math.random() * 0.34).toFixed(2),
-        status: 'Committed'
-      });
-      if (logs.length > 12) logs.pop();
-      renderLog();
-    }
-
-    function toggleStream() {
-      streaming = !streaming;
-      document.getElementById('pause-btn').textContent = streaming ? 'Pause Stream' : 'Resume Stream';
-      document.getElementById('stream-badge').classList.toggle('opacity-50', !streaming);
-    }
-
-    setInterval(() => {
-      if (streaming) simulateInboundEvent();
-    }, 3000);
-
-    renderLog();
+    renderAgents();
+    renderAudit();
   </script>
 </body>
 </html>
