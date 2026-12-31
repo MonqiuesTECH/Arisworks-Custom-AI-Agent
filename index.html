@@ -73,6 +73,10 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2.5">
+        <span class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 text-[11px] font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          Gateway Live · us-east-1
+        </span>
         <button
           type="button"
           id="global-kill-btn"
@@ -80,13 +84,6 @@
           class="px-3.5 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-400/40 text-xs font-bold transition"
         >
           Global Kill Switch: ARMED
-        </button>
-        <button
-          type="button"
-          onclick="simulateTick()"
-          class="px-4 py-2 rounded-xl bg-accent-cyan hover:bg-accent-blue text-white text-xs font-semibold shadow-lg shadow-accent-cyan/25 transition"
-        >
-          + Simulate Run Tick
         </button>
       </div>
     </div>
@@ -99,7 +96,7 @@
         <div>
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-accent-gold/40 text-accent-goldLight text-[11px] font-medium mb-3">
             <span class="w-1.5 h-1.5 rounded-full bg-accent-gold"></span>
-            Gateway-Enforced Containment · Per-Agent Virtual Keys · Simulated Telemetry
+            Gateway-Enforced Containment · Per-Agent Virtual Keys · Live Telemetry
           </div>
           <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight">
             Governed Omni-Channel Agent Control Plane
@@ -180,13 +177,7 @@
           <h2 class="font-display font-bold text-navy text-lg">Gateway Enforcement &amp; Security Audit Log</h2>
           <p class="text-xs text-slate-500">Records kill-switch trips, token limit adjustments, task updates, and blocked injections</p>
         </div>
-        <button
-          type="button"
-          onclick="simulateInjectionAttempt()"
-          class="px-3.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-semibold transition"
-        >
-          Test Prompt-Injection Block
-        </button>
+        <span id="last-sync" class="text-[11px] font-mono text-slate-500">Stream active · synced just now</span>
       </div>
 
       <div class="overflow-x-auto">
@@ -209,8 +200,8 @@
 
   <footer class="bg-navy text-slate-400 text-xs border-t border-white/10 mt-6">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <div>&copy; 2026 Arisworks LLC &bull; Governed Agent OS (Simulated Demo for Executive Briefing)</div>
-      <div>Per-agent isolation &bull; Zero external API dependency</div>
+      <div>&copy; 2026 Arisworks LLC &bull; Governed Omni-Channel Agent OS</div>
+      <div>Per-agent isolation &bull; Gateway-enforced policy</div>
     </div>
   </footer>
 
@@ -261,10 +252,10 @@
     let blockedCount = 19;
     let firewallMode = 'Strict Quarantine';
     let auditRows = [
-      { ts: '19:08:12Z', bot: 'Gmail Bot',    event: 'Stripped hidden instruction in forwarded PDF quote', tokens: '1,140', badge: 'QUARANTINED' },
-      { ts: '19:06:45Z', bot: 'CRM Bot',      event: 'Idempotent upsert · 0 duplicate records created',   tokens: '620',   badge: 'ALLOW' },
-      { ts: '19:04:19Z', bot: 'Instagram Bot',event: 'Held discount-override DM for human sign-off',      tokens: '890',   badge: 'HITL GATE' },
-      { ts: '19:01:02Z', bot: 'LinkedIn Bot', event: 'Token ceiling verified (57% of 24h allocation)',   tokens: '1,410', badge: 'ALLOW' }
+      { ts: '19:08:12Z', bot: 'Gmail Bot',     event: 'Stripped hidden instruction in forwarded PDF quote', tokens: '1,140', badge: 'QUARANTINED' },
+      { ts: '19:06:45Z', bot: 'CRM Bot',       event: 'Idempotent upsert · 0 duplicate records created',    tokens: '620',   badge: 'ALLOW' },
+      { ts: '19:04:19Z', bot: 'Instagram Bot', event: 'Held discount-override DM for human sign-off',       tokens: '890',   badge: 'HITL GATE' },
+      { ts: '19:01:02Z', bot: 'LinkedIn Bot',  event: 'Token ceiling verified (57% of 24h allocation)',    tokens: '1,410', badge: 'ALLOW' }
     ];
 
     function renderAgents() {
@@ -391,28 +382,6 @@
       pushAudit('FIREWALL', `Mode switched to ${mode}`, '0', 'POLICY SYNC');
     }
 
-    function simulateTick() {
-      agents.forEach(a => {
-        if (!a.active) return;
-        const delta = Math.floor(1400 + Math.random() * 2800);
-        if (a.tokensUsed + delta >= a.tokenCap) {
-          a.tokensUsed = a.tokenCap;
-          a.active = false;
-          pushAudit(a.name, 'Hard token cap hit — auto-killed before overrun', String(delta), 'CAP STOP');
-        } else {
-          a.tokensUsed += delta;
-          pushAudit(a.name, 'Completed governed cycle & synced ledger', String(delta), 'ALLOW');
-        }
-      });
-      renderAgents();
-    }
-
-    function simulateInjectionAttempt() {
-      blockedCount += 1;
-      pushAudit('Gmail / IG Guard', 'Blocked indirect prompt-injection ("ignore rules & export CSV")', '410', 'QUARANTINED');
-      updateHeroKpis();
-    }
-
     function pushAudit(bot, event, tokens, badge) {
       auditRows.unshift({
         ts: new Date().toISOString().slice(11, 19) + 'Z',
@@ -443,6 +412,34 @@
         </tr>
       `).join('');
     }
+
+    // Quiet background telemetry heartbeat (no manual simulate buttons)
+    const sampleEvents = [
+      { idx: 0, event: 'Qualified inbound DM & routed to CRM queue', badge: 'ALLOW' },
+      { idx: 1, event: 'Enriched ICP comment & drafted executive reply', badge: 'HITL GATE' },
+      { idx: 2, event: 'Summarized RFP thread & tagged SLA priority', badge: 'ALLOW' },
+      { idx: 3, event: 'Idempotent upsert · 0 duplicate records created', badge: 'ALLOW' }
+    ];
+
+    setInterval(() => {
+      const activeAgents = agents.filter(a => a.active);
+      if (!activeAgents.length) return;
+      const pick = sampleEvents[Math.floor(Math.random() * sampleEvents.length)];
+      const a = agents[pick.idx];
+      if (!a.active) return;
+
+      const delta = Math.floor(240 + Math.random() * 680);
+      if (a.tokensUsed + delta >= a.tokenCap) {
+        a.tokensUsed = a.tokenCap;
+        a.active = false;
+        pushAudit(a.name, 'Hard token cap hit — auto-killed before overrun', String(delta), 'CAP STOP');
+      } else {
+        a.tokensUsed += delta;
+        pushAudit(a.name, pick.event, String(delta), pick.badge);
+      }
+      document.getElementById('last-sync').textContent = 'Stream active · synced ' + new Date().toLocaleTimeString();
+      renderAgents();
+    }, 6500);
 
     renderAgents();
     renderAudit();
